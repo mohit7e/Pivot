@@ -3,23 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Excel Transformer</title>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Pivot — Excel Transformer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-primary: #0a0a0f;
-            --bg-secondary: #12121a;
-            --bg-tertiary: #1a1a25;
-            --accent: #6366f1;
-            --accent-glow: rgba(99, 102, 241, 0.3);
-            --accent-secondary: #22d3ee;
-            --text-primary: #f1f5f9;
-            --text-secondary: #94a3b8;
-            --text-muted: #64748b;
-            --border: #2a2a3a;
-            --success: #10b981;
-            --warning: #f59e0b;
+            --bg-base: #09090b;
+            --bg-elevated: #18181b;
+            --bg-surface: #27272a;
+            --border: #3f3f46;
+            --border-subtle: #27272a;
+            --text-primary: #fafafa;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --success: #22c55e;
             --error: #ef4444;
+            --warning: #eab308;
         }
 
         * {
@@ -29,140 +29,113 @@
         }
 
         body {
-            font-family: 'Outfit', sans-serif;
-            background: var(--bg-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-base);
             color: var(--text-primary);
             min-height: 100vh;
-            overflow-x: hidden;
-        }
-
-        /* Animated background */
-        .bg-grid {
-            position: fixed;
-            inset: 0;
-            background-image: 
-                linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
-            background-size: 50px 50px;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .bg-glow {
-            position: fixed;
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
-            border-radius: 50%;
-            filter: blur(80px);
-            pointer-events: none;
-            z-index: 0;
-            animation: float 20s ease-in-out infinite;
-        }
-
-        .bg-glow.one { top: -200px; left: -200px; }
-        .bg-glow.two { bottom: -200px; right: -200px; animation-delay: -10s; }
-
-        @keyframes float {
-            0%, 100% { transform: translate(0, 0) rotate(0deg); }
-            33% { transform: translate(30px, -30px) rotate(5deg); }
-            66% { transform: translate(-20px, 20px) rotate(-5deg); }
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         .container {
-            position: relative;
-            z-index: 1;
-            max-width: 1400px;
+            max-width: 1200px;
             margin: 0 auto;
-            padding: 40px 24px;
+            padding: 48px 24px;
         }
 
         header {
-            text-align: center;
             margin-bottom: 48px;
         }
 
-        .logo {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 16px;
-        }
-
-        .logo-icon {
-            width: 48px;
-            height: 48px;
-            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
-            border-radius: 12px;
+        .brand {
             display: flex;
             align-items: center;
-            justify-content: center;
-            font-size: 24px;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .logo {
+            width: 32px;
+            height: 32px;
+            background: var(--accent);
+            border-radius: 6px;
         }
 
         h1 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, var(--text-primary), var(--accent-secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.025em;
         }
 
-        .subtitle {
+        .tagline {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+
+        .card-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            font-size: 0.8125rem;
+            font-weight: 500;
             color: var(--text-secondary);
-            font-size: 1.1rem;
-            margin-top: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
         }
 
-        .upload-section {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 32px;
-            margin-bottom: 32px;
+        .card-body {
+            padding: 20px;
         }
 
         .upload-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 24px;
-            margin-bottom: 24px;
+            gap: 16px;
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 640px) {
             .upload-grid { grid-template-columns: 1fr; }
         }
 
-        .upload-box {
-            border: 2px dashed var(--border);
-            border-radius: 16px;
-            padding: 40px 24px;
+        .upload-zone {
+            border: 1px dashed var(--border);
+            border-radius: 8px;
+            padding: 32px 24px;
             text-align: center;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.15s ease;
             position: relative;
-            overflow: hidden;
         }
 
-        .upload-box:hover {
+        .upload-zone:hover {
+            border-color: var(--text-muted);
+            background: rgba(255,255,255,0.02);
+        }
+
+        .upload-zone.dragover {
             border-color: var(--accent);
-            background: rgba(99, 102, 241, 0.05);
+            background: rgba(59, 130, 246, 0.05);
         }
 
-        .upload-box.dragover {
-            border-color: var(--accent);
-            background: rgba(99, 102, 241, 0.1);
-            transform: scale(1.02);
-        }
-
-        .upload-box.has-file {
+        .upload-zone.has-file {
             border-color: var(--success);
             border-style: solid;
-            background: rgba(16, 185, 129, 0.05);
         }
 
-        .upload-box input {
+        .upload-zone input {
             position: absolute;
             inset: 0;
             opacity: 0;
@@ -170,461 +143,486 @@
         }
 
         .upload-icon {
-            font-size: 48px;
-            margin-bottom: 16px;
+            width: 40px;
+            height: 40px;
+            margin: 0 auto 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .upload-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--text-muted);
+        }
+
+        .upload-zone.has-file .upload-icon {
+            border-color: var(--success);
+        }
+
+        .upload-zone.has-file .upload-icon svg {
+            stroke: var(--success);
         }
 
         .upload-label {
-            font-size: 1.1rem;
+            font-size: 0.875rem;
             font-weight: 500;
-            color: var(--text-primary);
-            margin-bottom: 8px;
+            margin-bottom: 4px;
         }
 
         .upload-hint {
-            font-size: 0.875rem;
+            font-size: 0.75rem;
             color: var(--text-muted);
         }
 
         .file-name {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.875rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
             color: var(--success);
-            margin-top: 12px;
+            margin-top: 8px;
             display: none;
         }
 
-        .upload-box.has-file .file-name {
+        .upload-zone.has-file .file-name {
             display: block;
         }
 
-        .transform-btn {
-            width: 100%;
-            padding: 18px 32px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            font-family: 'Outfit', sans-serif;
-            background: linear-gradient(135deg, var(--accent), #818cf8);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
+        .btn {
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            gap: 8px;
+            padding: 12px 24px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            font-family: inherit;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s ease;
         }
 
-        .transform-btn:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 40px var(--accent-glow);
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            width: 100%;
+            margin-top: 16px;
         }
 
-        .transform-btn:disabled {
-            opacity: 0.5;
+        .btn-primary:hover:not(:disabled) {
+            background: var(--accent-hover);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.4;
             cursor: not-allowed;
         }
 
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #16a34a;
+        }
+
         .spinner {
-            width: 20px;
-            height: 20px;
+            width: 16px;
+            height: 16px;
             border: 2px solid transparent;
-            border-top-color: white;
+            border-top-color: currentColor;
             border-radius: 50%;
-            animation: spin 0.8s linear infinite;
+            animation: spin 0.6s linear infinite;
             display: none;
         }
 
-        .transform-btn.loading .spinner { display: block; }
-        .transform-btn.loading .btn-text { display: none; }
+        .btn.loading .spinner { display: block; }
+        .btn.loading .btn-text { display: none; }
 
         @keyframes spin {
             to { transform: rotate(360deg); }
         }
 
-        .results-section {
+        .results {
             display: none;
         }
 
-        .results-section.visible {
+        .results.visible {
             display: block;
-            animation: fadeIn 0.5s ease;
+            animation: fadeUp 0.3s ease;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .stats-grid {
+        .stats-row {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 16px;
-            margin-bottom: 32px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
         }
 
-        .stat-card {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 24px;
-            text-align: center;
+        @media (max-width: 640px) {
+            .stats-row { grid-template-columns: 1fr; }
+        }
+
+        .stat {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 16px 20px;
         }
 
         .stat-value {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--accent);
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
         }
 
         .stat-label {
-            color: var(--text-secondary);
-            font-size: 0.875rem;
-            margin-top: 4px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 2px;
         }
 
-        .preview-section {
+        .data-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 24px;
-            margin-bottom: 32px;
+            gap: 16px;
+            margin-bottom: 24px;
         }
 
-        @media (max-width: 1024px) {
-            .preview-section { grid-template-columns: 1fr; }
+        @media (max-width: 900px) {
+            .data-grid { grid-template-columns: 1fr; }
         }
 
-        .preview-card {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 16px;
+        .data-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
             overflow: hidden;
         }
 
-        .preview-header {
-            padding: 16px 20px;
-            background: var(--bg-tertiary);
-            border-bottom: 1px solid var(--border);
+        .data-card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .data-header {
+            padding: 12px 16px;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-subtle);
             display: flex;
             align-items: center;
             justify-content: space-between;
         }
 
-        .preview-title {
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 8px;
+        .data-title {
+            font-size: 0.8125rem;
+            font-weight: 500;
         }
 
-        .preview-badge {
-            font-size: 0.75rem;
-            padding: 4px 8px;
-            background: var(--bg-primary);
-            border-radius: 6px;
+        .data-badge {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.6875rem;
             color: var(--text-muted);
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .preview-content {
-            padding: 16px;
-            overflow-x: auto;
-        }
-
-        .preview-card.full-width {
-            grid-column: 1 / -1;
+            background: var(--bg-base);
+            padding: 4px 8px;
+            border-radius: 4px;
         }
 
         .sheet-tabs {
             display: flex;
-            gap: 4px;
-            padding: 12px 16px 0;
-            border-bottom: 1px solid var(--border);
+            gap: 2px;
+            padding: 8px 12px 0;
+            background: var(--bg-surface);
             overflow-x: auto;
-            flex-wrap: wrap;
         }
 
         .sheet-tab {
-            padding: 10px 16px;
+            padding: 8px 14px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            font-family: inherit;
             background: transparent;
             border: none;
-            color: var(--text-secondary);
-            font-family: 'Outfit', sans-serif;
-            font-size: 0.875rem;
-            font-weight: 500;
+            color: var(--text-muted);
             cursor: pointer;
-            border-radius: 8px 8px 0 0;
-            transition: all 0.2s ease;
+            border-radius: 6px 6px 0 0;
+            transition: all 0.15s ease;
+            white-space: nowrap;
             display: flex;
             align-items: center;
             gap: 6px;
         }
 
         .sheet-tab:hover {
-            background: var(--bg-tertiary);
-            color: var(--text-primary);
+            color: var(--text-secondary);
+            background: rgba(255,255,255,0.03);
         }
 
         .sheet-tab.active {
-            background: var(--bg-primary);
-            color: var(--accent);
-            border: 1px solid var(--border);
-            border-bottom: 1px solid var(--bg-primary);
-            margin-bottom: -1px;
+            color: var(--text-primary);
+            background: var(--bg-elevated);
         }
 
-        .sheet-tab .new-badge {
-            font-size: 0.65rem;
-            padding: 2px 6px;
+        .sheet-tab .new-tag {
+            font-size: 0.625rem;
+            font-weight: 600;
+            padding: 2px 5px;
             background: var(--accent);
             color: white;
-            border-radius: 4px;
-            font-weight: 600;
+            border-radius: 3px;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
         }
 
-        .sheet-tab .pivot-icon {
-            font-size: 0.875rem;
+        .data-content {
+            padding: 12px;
+            overflow-x: auto;
         }
 
         .data-table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 0.875rem;
-            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-family: 'IBM Plex Mono', monospace;
         }
 
         .data-table th {
-            background: var(--bg-tertiary);
-            padding: 12px 16px;
+            padding: 8px 12px;
             text-align: left;
-            font-weight: 600;
-            color: var(--accent-secondary);
+            font-weight: 500;
+            color: var(--text-secondary);
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-subtle);
             white-space: nowrap;
         }
 
         .data-table td {
-            padding: 10px 16px;
-            border-top: 1px solid var(--border);
+            padding: 8px 12px;
             color: var(--text-secondary);
+            border-bottom: 1px solid var(--border-subtle);
             white-space: nowrap;
         }
 
-        .data-table tr:hover td {
-            background: rgba(99, 102, 241, 0.05);
+        .data-table tr:last-child td {
+            border-bottom: none;
         }
 
-        .log-section {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 16px;
+        .data-table tr:hover td {
+            background: rgba(255,255,255,0.02);
+        }
+
+        .log-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
             overflow: hidden;
-            margin-bottom: 32px;
+            margin-bottom: 24px;
         }
 
         .log-header {
-            padding: 16px 20px;
-            background: var(--bg-tertiary);
-            border-bottom: 1px solid var(--border);
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 8px;
+            padding: 12px 16px;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-subtle);
+            font-size: 0.8125rem;
+            font-weight: 500;
         }
 
-        .log-content {
-            max-height: 400px;
+        .log-body {
+            max-height: 320px;
             overflow-y: auto;
         }
 
         .log-entry {
-            padding: 16px 20px;
-            border-bottom: 1px solid var(--border);
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-subtle);
         }
 
         .log-entry:last-child {
             border-bottom: none;
         }
 
-        .log-entry-title {
+        .log-section {
+            font-size: 0.6875rem;
             font-weight: 600;
-            color: var(--accent-secondary);
-            margin-bottom: 8px;
-            font-size: 0.875rem;
+            color: var(--text-muted);
             text-transform: uppercase;
             letter-spacing: 0.05em;
+            margin-bottom: 6px;
         }
 
-        .log-entry-content {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
+        .log-content {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
             color: var(--text-secondary);
             white-space: pre-wrap;
             line-height: 1.6;
         }
 
-        .download-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 16px 32px;
-            font-size: 1rem;
-            font-weight: 600;
-            font-family: 'Outfit', sans-serif;
-            background: linear-gradient(135deg, var(--success), #34d399);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .download-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 40px rgba(16, 185, 129, 0.3);
-        }
-
-        .error-message {
+        .error-box {
             background: rgba(239, 68, 68, 0.1);
-            border: 1px solid var(--error);
-            border-radius: 12px;
-            padding: 16px 20px;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 0.8125rem;
             color: var(--error);
             margin-bottom: 24px;
             display: none;
         }
 
-        .error-message.visible {
+        .error-box.visible {
             display: block;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
         }
     </style>
 </head>
 <body>
-    <div class="bg-grid"></div>
-    <div class="bg-glow one"></div>
-    <div class="bg-glow two"></div>
-
     <div class="container">
         <header>
-            <div class="logo">
-                <div class="logo-icon">⚡</div>
-                <h1>Excel Transformer</h1>
+            <div class="brand">
+                <div class="logo"></div>
+                <h1>Pivot</h1>
             </div>
-            <p class="subtitle">Transform Excel datasets using human-readable Word instructions</p>
+            <p class="tagline">Transform Excel datasets with natural language instructions</p>
         </header>
 
-        <section class="upload-section">
-            <div class="upload-grid">
-                <div class="upload-box" id="xlsxBox">
-                    <input type="file" id="xlsxInput" accept=".xlsx,.xls">
-                    <div class="upload-icon">📊</div>
-                    <div class="upload-label">Upload Excel Data</div>
-                    <div class="upload-hint">Drop your .xlsx file here or click to browse</div>
-                    <div class="file-name" id="xlsxName"></div>
-                </div>
-                <div class="upload-box" id="docxBox">
-                    <input type="file" id="docxInput" accept=".docx">
-                    <div class="upload-icon">📝</div>
-                    <div class="upload-label">Upload Instructions</div>
-                    <div class="upload-hint">Drop your .docx file here or click to browse</div>
-                    <div class="file-name" id="docxName"></div>
-                </div>
+        <div class="card">
+            <div class="card-header">
+                <span class="card-title">Upload Files</span>
             </div>
-            <button class="transform-btn" id="transformBtn" disabled>
-                <span class="spinner"></span>
-                <span class="btn-text">🚀 Transform Data</span>
-            </button>
-        </section>
-
-        <div class="error-message" id="errorMessage"></div>
-
-        <section class="results-section" id="resultsSection">
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-value" id="originalRows">-</div>
-                    <div class="stat-label">Original Rows</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-value" id="outputRows">-</div>
-                    <div class="stat-label">Output Rows</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-value" id="transformCount">-</div>
-                    <div class="stat-label">Transformations</div>
-                </div>
-            </div>
-
-            <div class="preview-section">
-                <div class="preview-card">
-                    <div class="preview-header">
-                        <span class="preview-title">📥 Original Data</span>
-                        <span class="preview-badge" id="originalBadge">-</span>
+            <div class="card-body">
+                <div class="upload-grid">
+                    <div class="upload-zone" id="xlsxZone">
+                        <input type="file" id="xlsxInput" accept=".xlsx,.xls">
+                        <div class="upload-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+                                <path d="M9 17H7A5 5 0 0 1 7 7h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8"/>
+                            </svg>
+                        </div>
+                        <div class="upload-label">Excel Data</div>
+                        <div class="upload-hint">.xlsx or .xls file</div>
+                        <div class="file-name" id="xlsxName"></div>
                     </div>
-                    <div class="preview-content" id="originalPreview"></div>
+                    <div class="upload-zone" id="docxZone">
+                        <input type="file" id="docxInput" accept=".docx">
+                        <div class="upload-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/>
+                                <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
+                            </svg>
+                        </div>
+                        <div class="upload-label">Instructions</div>
+                        <div class="upload-hint">.docx file with transformation rules</div>
+                        <div class="file-name" id="docxName"></div>
+                    </div>
                 </div>
-                <div class="preview-card full-width" id="outputCard">
-                    <div class="preview-header">
-                        <span class="preview-title">📤 Output Workbook</span>
-                        <span class="preview-badge" id="sheetCount">-</span>
+                <button class="btn btn-primary" id="transformBtn" disabled>
+                    <span class="spinner"></span>
+                    <span class="btn-text">Transform</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="error-box" id="errorBox"></div>
+
+        <div class="results" id="results">
+            <div class="stats-row">
+                <div class="stat">
+                    <div class="stat-value" id="inputRows">0</div>
+                    <div class="stat-label">Input Rows</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="outputSheets">0</div>
+                    <div class="stat-label">Output Sheets</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="opsCount">0</div>
+                    <div class="stat-label">Operations</div>
+                </div>
+            </div>
+
+            <div class="data-grid">
+                <div class="data-card">
+                    <div class="data-header">
+                        <span class="data-title">Input</span>
+                        <span class="data-badge" id="inputBadge">—</span>
+                    </div>
+                    <div class="data-content" id="inputPreview"></div>
+                </div>
+                <div class="data-card" id="outputCard">
+                    <div class="data-header">
+                        <span class="data-title">Output</span>
+                        <span class="data-badge" id="outputBadge">—</span>
                     </div>
                     <div class="sheet-tabs" id="sheetTabs"></div>
-                    <div class="preview-content" id="outputPreview"></div>
+                    <div class="data-content" id="outputPreview"></div>
                 </div>
             </div>
 
-            <div class="log-section">
-                <div class="log-header">📋 Transformation Log</div>
-                <div class="log-content" id="logContent"></div>
+            <div class="log-card">
+                <div class="log-header">Execution Log</div>
+                <div class="log-body" id="logBody"></div>
             </div>
 
-            <button class="download-btn" id="downloadBtn">
-                ⬇️ Download output.xlsx
-            </button>
-        </section>
+            <div class="actions">
+                <button class="btn btn-success" id="downloadBtn">Download Output</button>
+            </div>
+        </div>
     </div>
 
     <script>
         let outputFileData = null;
+        let sheetsData = null;
 
         const xlsxInput = document.getElementById('xlsxInput');
         const docxInput = document.getElementById('docxInput');
-        const xlsxBox = document.getElementById('xlsxBox');
-        const docxBox = document.getElementById('docxBox');
+        const xlsxZone = document.getElementById('xlsxZone');
+        const docxZone = document.getElementById('docxZone');
         const transformBtn = document.getElementById('transformBtn');
-        const resultsSection = document.getElementById('resultsSection');
-        const errorMessage = document.getElementById('errorMessage');
+        const results = document.getElementById('results');
+        const errorBox = document.getElementById('errorBox');
 
-        function setupDropZone(box, input, nameEl) {
+        function setupZone(zone, input, nameEl) {
             ['dragenter', 'dragover'].forEach(e => {
-                box.addEventListener(e, (evt) => {
+                zone.addEventListener(e, evt => {
                     evt.preventDefault();
-                    box.classList.add('dragover');
+                    zone.classList.add('dragover');
                 });
             });
 
             ['dragleave', 'drop'].forEach(e => {
-                box.addEventListener(e, (evt) => {
+                zone.addEventListener(e, evt => {
                     evt.preventDefault();
-                    box.classList.remove('dragover');
+                    zone.classList.remove('dragover');
                 });
             });
 
-            box.addEventListener('drop', (evt) => {
-                const files = evt.dataTransfer.files;
-                if (files.length) {
-                    input.files = files;
-                    handleFileSelect(input, box, nameEl);
+            zone.addEventListener('drop', evt => {
+                if (evt.dataTransfer.files.length) {
+                    input.files = evt.dataTransfer.files;
+                    onFileSelect(input, zone, nameEl);
                 }
             });
 
-            input.addEventListener('change', () => handleFileSelect(input, box, nameEl));
+            input.addEventListener('change', () => onFileSelect(input, zone, nameEl));
         }
 
-        function handleFileSelect(input, box, nameEl) {
+        function onFileSelect(input, zone, nameEl) {
             if (input.files.length) {
-                box.classList.add('has-file');
-                nameEl.textContent = '✓ ' + input.files[0].name;
+                zone.classList.add('has-file');
+                nameEl.textContent = input.files[0].name;
                 checkReady();
             }
         }
@@ -633,108 +631,99 @@
             transformBtn.disabled = !(xlsxInput.files.length && docxInput.files.length);
         }
 
-        setupDropZone(xlsxBox, xlsxInput, document.getElementById('xlsxName'));
-        setupDropZone(docxBox, docxInput, document.getElementById('docxName'));
+        setupZone(xlsxZone, xlsxInput, document.getElementById('xlsxName'));
+        setupZone(docxZone, docxInput, document.getElementById('docxName'));
 
         transformBtn.addEventListener('click', async () => {
             transformBtn.classList.add('loading');
             transformBtn.disabled = true;
-            errorMessage.classList.remove('visible');
-            resultsSection.classList.remove('visible');
+            errorBox.classList.remove('visible');
+            results.classList.remove('visible');
 
             const formData = new FormData();
             formData.append('xlsx_file', xlsxInput.files[0]);
             formData.append('docx_file', docxInput.files[0]);
 
             try {
-                const response = await fetch('/transform', {
+                const res = await fetch('/transform', {
                     method: 'POST',
                     body: formData
                 });
 
-                const data = await response.json();
+                const data = await res.json();
 
-                if (!response.ok || data.error) {
+                if (!res.ok || data.error) {
                     throw new Error(data.error || 'Transformation failed');
                 }
 
-                // Update stats
-                document.getElementById('originalRows').textContent = data.original_shape.rows;
-                document.getElementById('outputRows').textContent = data.output_shape.rows;
-                document.getElementById('transformCount').textContent = data.transformations_count;
-                document.getElementById('originalBadge').textContent = 
-                    `${data.original_shape.rows} rows × ${data.original_shape.cols} cols`;
-                document.getElementById('sheetCount').textContent = 
-                    `${data.sheet_names.length} sheet(s)`;
+                // Stats
+                document.getElementById('inputRows').textContent = data.original_shape.rows;
+                document.getElementById('outputSheets').textContent = data.sheet_names.length;
+                document.getElementById('opsCount').textContent = data.transformations_count;
+                document.getElementById('inputBadge').textContent = 
+                    `${data.original_shape.rows} x ${data.original_shape.cols}`;
+                document.getElementById('outputBadge').textContent = 
+                    `${data.sheet_names.length} sheets`;
 
-                // Update previews
-                document.getElementById('originalPreview').innerHTML = data.original_preview;
-                
-                // Store sheets data globally
-                window.sheetsData = data.sheets;
-                
-                // Build sheet tabs
-                const tabsContainer = document.getElementById('sheetTabs');
-                tabsContainer.innerHTML = data.sheet_names.map((name, idx) => {
+                // Input preview
+                document.getElementById('inputPreview').innerHTML = data.original_preview;
+
+                // Store sheets
+                sheetsData = data.sheets;
+                outputFileData = data.output_file;
+
+                // Build tabs
+                const tabsEl = document.getElementById('sheetTabs');
+                tabsEl.innerHTML = data.sheet_names.map((name, i) => {
                     const isNew = data.new_sheets.includes(name);
-                    const sheetInfo = data.sheets[name];
                     return `
-                        <button class="sheet-tab ${idx === 0 ? 'active' : ''}" data-sheet="${name}">
-                            ${isNew ? '<span class="pivot-icon">📊</span>' : '<span class="pivot-icon">📄</span>'}
+                        <button class="sheet-tab ${i === 0 ? 'active' : ''}" data-sheet="${name}">
                             ${name}
-                            ${isNew ? '<span class="new-badge">NEW</span>' : ''}
+                            ${isNew ? '<span class="new-tag">new</span>' : ''}
                         </button>
                     `;
                 }).join('');
-                
-                // Add click handlers to tabs
-                tabsContainer.querySelectorAll('.sheet-tab').forEach(tab => {
+
+                tabsEl.querySelectorAll('.sheet-tab').forEach(tab => {
                     tab.addEventListener('click', () => {
-                        tabsContainer.querySelectorAll('.sheet-tab').forEach(t => t.classList.remove('active'));
+                        tabsEl.querySelectorAll('.sheet-tab').forEach(t => t.classList.remove('active'));
                         tab.classList.add('active');
-                        const sheetName = tab.dataset.sheet;
-                        document.getElementById('outputPreview').innerHTML = window.sheetsData[sheetName].html;
+                        document.getElementById('outputPreview').innerHTML = sheetsData[tab.dataset.sheet].html;
                     });
                 });
-                
-                // Show first sheet
+
                 document.getElementById('outputPreview').innerHTML = data.output_preview;
 
-                // Update log
-                const logContent = document.getElementById('logContent');
-                logContent.innerHTML = data.log.map(entry => `
+                // Log
+                document.getElementById('logBody').innerHTML = data.log.map(entry => `
                     <div class="log-entry">
-                        <div class="log-entry-title">${entry.section}</div>
-                        <div class="log-entry-content">${escapeHtml(entry.content)}</div>
+                        <div class="log-section">${entry.section}</div>
+                        <div class="log-content">${escapeHtml(entry.content)}</div>
                     </div>
                 `).join('');
 
-                // Store file for download
-                outputFileData = data.output_file;
-
-                resultsSection.classList.add('visible');
-                resultsSection.scrollIntoView({ behavior: 'smooth' });
+                results.classList.add('visible');
+                results.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
             } catch (err) {
-                errorMessage.textContent = '❌ ' + err.message;
-                errorMessage.classList.add('visible');
+                errorBox.textContent = err.message;
+                errorBox.classList.add('visible');
             } finally {
                 transformBtn.classList.remove('loading');
                 transformBtn.disabled = false;
             }
         });
 
-        document.getElementById('downloadBtn').addEventListener('click', async () => {
+        document.getElementById('downloadBtn').addEventListener('click', () => {
             if (!outputFileData) return;
 
-            // Convert base64 to blob and download
-            const byteCharacters = atob(outputFileData);
-            const byteNumbers = new Array(byteCharacters.length);
-            for (let i = 0; i < byteCharacters.length; i++) {
-                byteNumbers[i] = byteCharacters.charCodeAt(i);
+            const bytes = atob(outputFileData);
+            const arr = new Uint8Array(bytes.length);
+            for (let i = 0; i < bytes.length; i++) {
+                arr[i] = bytes.charCodeAt(i);
             }
-            const byteArray = new Uint8Array(byteNumbers);
-            const blob = new Blob([byteArray], {
+
+            const blob = new Blob([arr], {
                 type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
             });
 
@@ -742,16 +731,14 @@
             const a = document.createElement('a');
             a.href = url;
             a.download = 'output.xlsx';
-            document.body.appendChild(a);
             a.click();
-            document.body.removeChild(a);
             URL.revokeObjectURL(url);
         });
 
         function escapeHtml(text) {
-            const div = document.createElement('div');
-            div.textContent = text;
-            return div.innerHTML;
+            const el = document.createElement('div');
+            el.textContent = text;
+            return el.innerHTML;
         }
     </script>
 </body>
